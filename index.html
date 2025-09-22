@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meu Catálogo de Procedimentos — Odontologia</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #0f1720;
+      --muted: #9fb2c7;
+      --text: #e9f0f8;
+      --brand: #3dd6a3;
+      --accent: #7aa9ff;
+      --danger: #ff6b6b;
+      --ok: #49e689;
+      --shadow: 0 6px 24px rgba(0,0,0,.25);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: linear-gradient(160deg,#0a0e13 0%, #0d1420 100%); color: var(--text); }
+    header { position: sticky; top:0; z-index: 20; backdrop-filter: blur(8px); background: rgba(11,15,20,.6); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .wrap { max-width: 1100px; margin:0 auto; padding: 12px 16px; }
+    h1 { font-size: clamp(20px, 4vw, 30px); margin: 6px 0 4px; letter-spacing: .2px; }
+    .sub { color: var(--muted); font-size: 13px; }
+    main { max-width: 1100px; margin: 24px auto 80px; padding: 0 16px; display: grid; gap: 16px; }
+
+    /* Panels */
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 980px) { .grid { grid-template-columns: 1.2fr .8fr; } }
+    .panel { background: radial-gradient(1200px 600px at -10% -10%, rgba(61,214,163,.10), transparent 60%),
+                        radial-gradient(1000px 600px at 110% -20%, rgba(122,169,255,.10), transparent 60%),
+                        var(--panel);
+             border: 1px solid rgba(255,255,255,.08);
+             border-radius: var(--radius); box-shadow: var(--shadow); }
+    .panel h2 { margin: 0; padding: 16px; font-size: 18px; border-bottom: 1px solid rgba(255,255,255,.06); display:flex; align-items:center; gap:10px; }
+    .panel .content { padding: 16px; }
+
+    .two { display:grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .two { grid-template-columns: 1fr 1fr; } }
+    .three { display:grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 880px) { .three { grid-template-columns: repeat(3, 1fr); } }
+
+    label { font-size: 12px; color: var(--muted); display:block; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,.10); background: #121a24; color: var(--text); padding: 12px 12px; outline: none; }
+    textarea { min-height: 84px; resize: vertical; }
+
+    .toolbar { display:flex; flex-wrap: wrap; gap: 8px; }
+    button { background: #121a24; color: var(--text); border: 1px solid rgba(255,255,255,.12); padding: 10px 14px; border-radius: 12px; cursor: pointer; }
+    button.primary { background: linear-gradient(135deg, var(--brand), #22b686); color: #092114; border: none; font-weight: 700; }
+    button.ghost { background: transparent; border-color: rgba(255,255,255,.2); }
+    button.warn { background: #1d1214; border-color: rgba(255,0,0,.2); color: #ffd4d4; }
+    button:disabled { opacity:.6; cursor: not-allowed; }
+
+    .accordion { display:flex; flex-direction: column; gap: 10px; }
+    .acc-item { border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; background: #0f161f; }
+    .acc-head { padding: 12px 14px; display:flex; align-items:center; justify-content: space-between; gap:10px; cursor: pointer; }
+    .acc-head h3 { margin:0; font-size: 16px; }
+    .acc-body { display:none; padding: 0 14px 14px; }
+    .acc-item.open .acc-body { display:block; }
+
+    .proc-row { display:grid; grid-template-columns: 22px 1fr minmax(120px,150px); gap:12px; align-items:center; padding: 10px 0; border-top: 1px dashed rgba(255,255,255,.06); }
+    .proc-row:first-child { border-top: 0; }
+    .price { display:flex; align-items:center; gap:8px; }
+    .price input { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding: 4px 8px; font-size: 11px; border-radius: 999px; background: rgba(61,214,163,.12); color: var(--brand); border: 1px solid rgba(61,214,163,.25) }
+
+    .cta { padding: 12px 16px; border-radius: 14px; background: linear-gradient(135deg, rgba(61,214,163,.18), rgba(122,169,255,.18)); border: 1px solid rgba(255,255,255,.10); }
+    .cta strong { color: #d2ffef; }
+
+    .status { font-size: 13px; color: var(--muted); display:flex; align-items:center; gap:8px; }
+    .dot { width:10px; height:10px; border-radius: 999px; background: #526479; box-shadow: 0 0 0 3px rgba(122,169,255,.1); }
+
+    footer { text-align:center; color: #88a1bb; padding: 30px 16px 60px; font-size: 12px; }
+
+    .divider { height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent); margin: 16px 0; }
+
+    .help { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Catálogo de Procedimentos do Dentista</h1>
+      <div class="sub">Monte sua oferta de serviços, defina valores e publique no seu Firebase. Salva localmente para você continuar depois 😉</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <!-- COLUNA ESQUERDA: Formulários principais -->
+      <div class="panel" id="painel-dados">
+        <h2>1) Dados do dentista</h2>
+        <div class="content">
+          <div class="two">
+            <div>
+              <label>CPF ou CNPJ <span class="help">(será usado na chave)</span></label>
+              <input id="cpfCnpj" placeholder="Somente números" inputmode="numeric" maxlength="18" />
+            </div>
+            <div>
+              <label>CRO</label>
+              <input id="cro" placeholder="Ex.: CRO-AM 0000" />
+            </div>
+          </div>
+
+          <div class="two">
+            <div>
+              <label>Nome completo</label>
+              <input id="nome" placeholder="Ex.: Dra. Ana Souza" />
+            </div>
+            <div>
+              <label>Especialidade (opcional)</label>
+              <input id="especialidade" placeholder="Ex.: Endodontia / Estética" />
+            </div>
+          </div>
+
+          <div class="two">
+            <div>
+              <label>WhatsApp</label>
+              <input id="whats" placeholder="(99) 99999-9999" />
+            </div>
+            <div>
+              <label>E-mail</label>
+              <input id="email" placeholder="contato@exemplo.com" />
+            </div>
+          </div>
+
+          <div class="two">
+            <div>
+              <label>Endereço (cidade/UF)</label>
+              <input id="endereco" placeholder="Manaus/AM" />
+            </div>
+            <div>
+              <label>Bio curta (opcional)</label>
+              <input id="bio" placeholder="Atendimento humanizado e focado em prevenção." />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="toolbar">
+            <button id="btnSaveLocal" class="primary">💾 Salvar local</button>
+            <button id="btnLoadLocal" class="ghost">⤓ Carregar do local</button>
+            <button id="btnClearLocal" class="warn">🧹 Limpar local</button>
+          </div>
+          <div class="help">Dica: os dados são salvos automaticamente enquanto você preenche.</div>
+        </div>
+      </div>
+
+      <div class="panel" id="painel-cta">
+        <h2>Perfil & chamada</h2>
+        <div class="content">
+          <div class="cta" id="ctaText">
+            <div style="font-size:14px">Apresente-se de forma clara e confiante:</div>
+            <p style="margin:8px 0 0">Olá, eu sou <strong id="ctaNome">—</strong>. Atendo em <strong id="ctaCidade">—</strong> com foco em <strong id="ctaEsp">—</strong>. Veja abaixo meus procedimentos e valores transparentes. Fale comigo no WhatsApp para agendar: <strong id="ctaZap">—</strong>.</p>
+          </div>
+          <div class="divider"></div>
+          <div class="status"><span class="dot" id="netDot"></span><span id="netText">Verificando conexão…</span></div>
+          <div class="help">Quando salvar no Firebase, usaremos a chave <code>cpfCnpj-cro</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUNA INFERIOR: Procedimentos & Preços -->
+    <section class="panel" id="painel-procedimentos">
+      <h2>2) Procedimentos & valores</h2>
+      <div class="content">
+        <div class="toolbar" style="margin-bottom:10px">
+          <button id="btnExpandAll" class="ghost">▾ Expandir tudo</button>
+          <button id="btnCollapseAll" class="ghost">▸ Recolher tudo</button>
+          <button id="btnAddCustom" class="ghost">＋ Adicionar procedimento</button>
+          <div style="flex:1"></div>
+          <button id="btnSaveFirebase" class="primary">🚀 Cadastrar dados</button>
+          <button id="btnLoadFirebase" class="ghost">⤓ Login</button>
+        </div>
+
+        <div class="accordion" id="accordion"></div>
+      </div>
+    </section>
+
+    <!-- Prévia compacta -->
+    <section class="panel" id="painel-previa">
+      <h2>3) Prévia compacta para enviar ao paciente</h2>
+      <div class="content">
+        <div id="previewList" class="two"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Feito com ❤ para você apresentar seus serviços com clareza e valor.</footer>
+
+  <script>
+    /*** CONFIG ***/
+    const DB_URL = "https://trafego-pago-dentistas-info-default-rtdb.firebaseio.com"; // fornecido pelo usuário
+    const STORAGE_KEY = "dentista-catalogo-v1"; // estado geral
+
+    /*** DADOS DE PROCEDIMENTOS (sem seções de sedação) ***/
+    const CATALOGO = {
+      "Avaliação & Diagnóstico": [
+        { nome:"Consulta inicial (anamnese e exame clínico)", preco: "" },
+        { nome:"Radiografias intraorais (periapical/interproximal)", preco: "" },
+        { nome:"Documentação fotográfica", preco: "" }
+      ],
+      "Prevenção": [
+        { nome:"Profilaxia profissional (remoção de biofilme)", preco: "" },
+        { nome:"Aplicação tópica de flúor", preco: "" },
+        { nome:"Selantes de fóssulas e fissuras", preco: "" }
+      ],
+      "Dentística Restauradora": [
+        { nome:"Restauração em resina (classe I-III)", preco: "" },
+        { nome:"Restauração em resina (classe IV-V)", preco: "" },
+        { nome:"Restauração com ionômero de vidro", preco: "" },
+        { nome:"Faceta direta em resina composta", preco: "" },
+        { nome:"Clareamento em consultório", preco: "" },
+        { nome:"Clareamento caseiro supervisionado", preco: "" }
+      ],
+      "Endodontia": [
+        { nome:"Urgência endodôntica (alívio de dor)", preco: "" },
+        { nome:"Tratamento de canal unirradicular", preco: "" },
+        { nome:"Tratamento de canal birradicular", preco: "" },
+        { nome:"Tratamento de canal multirradicular", preco: "" },
+        { nome:"Retratamento endodôntico", preco: "" }
+      ],
+      "Periodontia": [
+        { nome:"Raspagem supragengival", preco: "" },
+        { nome:"Raspagem e alisamento radicular (RAR)", preco: "" },
+        { nome:"Gengivoplastia/Gengivectomia", preco: "" },
+        { nome:"Frenectomia labial/lingual", preco: "" }
+      ],
+      "Cirurgia Oral": [
+        { nome:"Exodontia simples", preco: "" },
+        { nome:"Exodontia de terceiros molares", preco: "" },
+        { nome:"Drenagem de abscesso", preco: "" },
+        { nome:"Biópsia de lesão oral (pequeno porte)", preco: "" }
+      ],
+      "Implantodontia": [
+        { nome:"Instalação de implante", preco: "" },
+        { nome:"Enxerto ósseo (particulado)", preco: "" },
+        { nome:"Cirurgia de levantamento de seio (transcrestal)", preco: "" },
+        { nome:"Prótese sobre implante (coroa/uni)", preco: "" }
+      ],
+      "Prótese Dentária": [
+        { nome:"Coroa cerâmica/metalocerâmica", preco: "" },
+        { nome:"Ponte fixa (3 elementos)", preco: "" },
+        { nome:"PPR (parcial removível)", preco: "" },
+        { nome:"Prótese total", preco: "" },
+        { nome:"Placa miorrelaxante", preco: "" }
+      ],
+      "Ortodontia": [
+        { nome:"Aparelho fixo metálico (instalação)", preco: "" },
+        { nome:"Manutenção ortodôntica (mensal)", preco: "" },
+        { nome:"Alinhadores – planejamento", preco: "" }
+      ],
+      "Odontopediatria": [
+        { nome:"Profilaxia e flúor infantil", preco: "" },
+        { nome:"Restauração atraumática (ART)", preco: "" },
+        { nome:"Terapias pulpares em decíduos", preco: "" }
+      ],
+      "Estomatologia & Laser": [
+        { nome:"Laserterapia (fotobiomodulação)", preco: "" },
+        { nome:"Biópsia incisional/excisional (pequeno porte)", preco: "" }
+      ],
+      "Harmonização Orofacial": [
+        { nome:"Toxina botulínica – funcional/estética", preco: "" },
+        { nome:"Preenchedores (AH) – por seringa", preco: "" },
+        { nome:"Bioestimuladores de colágeno", preco: "" }
+      ],
+      "Outros": [
+        { nome:"Protetor bucal esportivo", preco: "" }
+      ]
+    };
+
+    /*** STATE ***/
+    const state = {
+      dentista: { cpfCnpj:"", cro:"", nome:"", especialidade:"", whats:"", email:"", endereco:"", bio:"" },
+      precos: JSON.parse(JSON.stringify(CATALOGO)), // clone
+      selecionados: {} // {categoria: {nomeProc: true}}
+    };
+
+    /*** HELPERS ***/
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    const onlyDigits = s => (s||"").replace(/\D+/g, "");
+    const keyFor = (cpfCnpj, cro) => `${onlyDigits(cpfCnpj)}-${(cro||"").trim().toUpperCase().replace(/\s+/g,'_')}`;
+
+    function toBRL(v){
+      if(v==null || v==="") return "";
+      const n = Number(String(v).replace(/\./g,'').replace(/,/g,'.'));
+      if(isNaN(n)) return "";
+      return n.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+    }
+
+    function parseBRL(str){
+      if(!str) return "";
+      const n = Number(String(str).replace(/[^0-9,.-]/g,'').replace(/\./g,'').replace(',', '.'));
+      return isNaN(n) ? "" : n;
+    }
+
+    function autosave(){
+      try {
+        const payload = { dentista: state.dentista, precos: state.precos, selecionados: state.selecionados };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch(e){ console.warn('Local save failed', e); }
+    }
+
+    function loadLocal(){
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(!raw) return false;
+        const data = JSON.parse(raw);
+        if(data?.dentista) state.dentista = data.dentista;
+        if(data?.precos) state.precos = data.precos;
+        if(data?.selecionados) state.selecionados = data.selecionados;
+        applyToForm();
+        renderAccordion();
+        renderPreview();
+        return true;
+      } catch(e){ console.warn('Local load failed', e); return false; }
+    }
+
+    async function putFirebase(key, payload){
+      const url = `${DB_URL}/dentistas/${encodeURIComponent(key)}.json`;
+      const res = await fetch(url, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) });
+      if(!res.ok) throw new Error(`Falha ao salvar (${res.status})`);
+      return await res.json();
+    }
+    async function getFirebase(key){
+      const url = `${DB_URL}/dentistas/${encodeURIComponent(key)}.json`;
+      const res = await fetch(url);
+      if(!res.ok) throw new Error(`Falha ao carregar (${res.status})`);
+      return await res.json();
+    }
+
+    function applyToForm(){
+      const d = state.dentista;
+      $('#cpfCnpj').value = d.cpfCnpj||"";
+      $('#cro').value = d.cro||"";
+      $('#nome').value = d.nome||"";
+      $('#especialidade').value = d.especialidade||"";
+      $('#whats').value = d.whats||"";
+      $('#email').value = d.email||"";
+      $('#endereco').value = d.endereco||"";
+      $('#bio').value = d.bio||"";
+      updateCTA();
+    }
+
+    function readForm(){
+      state.dentista = {
+        cpfCnpj: $('#cpfCnpj').value.trim(),
+        cro: $('#cro').value.trim(),
+        nome: $('#nome').value.trim(),
+        especialidade: $('#especialidade').value.trim(),
+        whats: $('#whats').value.trim(),
+        email: $('#email').value.trim(),
+        endereco: $('#endereco').value.trim(),
+        bio: $('#bio').value.trim(),
+      };
+      updateCTA();
+      autosave();
+    }
+
+    function updateCTA(){
+      $('#ctaNome').textContent = state.dentista.nome || '—';
+      $('#ctaCidade').textContent = state.dentista.endereco || '—';
+      $('#ctaEsp').textContent = state.dentista.especialidade || 'odontologia geral';
+      $('#ctaZap').textContent = state.dentista.whats || '—';
+    }
+
+    function renderAccordion(){
+      const acc = $('#accordion');
+      acc.innerHTML = '';
+      Object.entries(state.precos).forEach(([categoria, itens]) => {
+        const item = document.createElement('div');
+        item.className = 'acc-item';
+
+        const head = document.createElement('div');
+        head.className = 'acc-head';
+        head.innerHTML = `<h3>${categoria}</h3><div class="badge">Selecione e defina valores</div>`;
+        head.addEventListener('click', () => item.classList.toggle('open'));
+
+        const body = document.createElement('div');
+        body.className = 'acc-body';
+
+        itens.forEach(proc => {
+          const row = document.createElement('div');
+          row.className = 'proc-row';
+
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.checked = !!(state.selecionados[categoria]?.[proc.nome]);
+          chk.addEventListener('change', () => {
+            state.selecionados[categoria] = state.selecionados[categoria] || {};
+            state.selecionados[categoria][proc.nome] = chk.checked;
+            autosave();
+            renderPreview();
+          });
+
+          const label = document.createElement('div');
+          label.textContent = proc.nome;
+
+          const priceWrap = document.createElement('div');
+          priceWrap.className = 'price';
+          const input = document.createElement('input');
+          input.placeholder = 'R$ 0,00';
+          input.value = proc.preco || '';
+          input.addEventListener('input', () => {
+            proc.preco = input.value; // mantém como texto amigável (aceita 99,90)
+            autosave();
+          });
+
+          const brl = document.createElement('span');
+          brl.style.fontSize = '12px'; brl.style.color = 'var(--muted)';
+          const refreshBRL = () => { const n = parseBRL(input.value); brl.textContent = n === "" ? '' : `≈ ${toBRL(n)}`; };
+          input.addEventListener('blur', refreshBRL);
+          input.addEventListener('keyup', e=>{ if(e.key==='Enter') refreshBRL(); });
+          refreshBRL();
+
+          priceWrap.appendChild(input); priceWrap.appendChild(brl);
+
+          row.appendChild(chk); row.appendChild(label); row.appendChild(priceWrap);
+          body.appendChild(row);
+        });
+
+        item.appendChild(head); item.appendChild(body);
+        acc.appendChild(item);
+      });
+    }
+
+    function renderPreview(){
+      const out = [];
+      Object.entries(state.selecionados).forEach(([cat, procs]) => {
+        Object.entries(procs).forEach(([nome, ok]) => {
+          if(ok){
+            const preco = (state.precos[cat]||[]).find(p=>p.nome===nome)?.preco || '';
+            out.push({ cat, nome, preco });
+          }
+        })
+      });
+      out.sort((a,b)=> a.cat.localeCompare(b.cat) || a.nome.localeCompare(b.nome));
+
+      const wrap = $('#previewList');
+      wrap.innerHTML = '';
+      out.forEach(p => {
+        const card = document.createElement('div');
+        card.style.border='1px solid rgba(255,255,255,.08)';
+        card.style.borderRadius='12px';
+        card.style.padding='12px';
+        card.style.background='#0f161f';
+        card.innerHTML = `<div style="font-weight:700">${p.nome}</div><div style="color:var(--muted);font-size:12px;margin:4px 0 6px">${p.cat}</div><div style="font-size:14px">${p.preco ? p.preco : '<span style="color:#8898aa">Definir preço</span>'}</div>`;
+        wrap.appendChild(card);
+      });
+    }
+
+    function addCustomProcedure(){
+      const nome = prompt('Nome do procedimento personalizado:');
+      if(!nome) return;
+      state.precos["Outros"] = state.precos["Outros"] || [];
+      state.precos["Outros"].push({ nome, preco: "" });
+      state.selecionados["Outros"] = state.selecionados["Outros"] || {};
+      state.selecionados["Outros"][nome] = true;
+      autosave();
+      renderAccordion();
+      renderPreview();
+      // abre a seção "Outros"
+      const items = $$('#accordion .acc-item');
+      items.forEach(it => { if(it.querySelector('.acc-head h3').textContent==='Outros') it.classList.add('open'); });
+    }
+
+    function setNetStatus(on){
+      const dot = $('#netDot'); const txt = $('#netText');
+      dot.style.background = on ? 'var(--ok)' : '#526479';
+      txt.textContent = on ? 'Online' : 'Offline';
+    }
+
+    async function checkOnline(){
+      try { await fetch('https://www.google.com/favicon.ico', { mode:'no-cors' }); setNetStatus(true); }
+      catch{ setNetStatus(false); }
+    }
+
+    /*** EVENTS ***/
+    ['cpfCnpj','cro','nome','especialidade','whats','email','endereco','bio'].forEach(id => {
+      document.addEventListener('input', ev => { if(ev.target && ev.target.id===id) readForm(); });
+      document.addEventListener('change', ev => { if(ev.target && ev.target.id===id) readForm(); });
+    });
+
+    $('#btnSaveLocal').addEventListener('click', ()=>{ autosave(); alert('Salvo no navegador!'); });
+    $('#btnLoadLocal').addEventListener('click', ()=>{ const ok = loadLocal(); alert(ok? 'Carregado do navegador.' : 'Nada salvo localmente.'); });
+    $('#btnClearLocal').addEventListener('click', ()=>{ localStorage.removeItem(STORAGE_KEY); alert('Limpamos os dados locais.'); });
+
+    $('#btnExpandAll').addEventListener('click', ()=> $$('#accordion .acc-item').forEach(i=>i.classList.add('open')));
+    $('#btnCollapseAll').addEventListener('click', ()=> $$('#accordion .acc-item').forEach(i=>i.classList.remove('open')));
+    $('#btnAddCustom').addEventListener('click', addCustomProcedure);
+
+    $('#btnSaveFirebase').addEventListener('click', async ()=>{
+      readForm();
+      const { cpfCnpj, cro, nome } = state.dentista;
+      if(!onlyDigits(cpfCnpj) || !cro) return alert('Informe CPF/CNPJ e CRO.');
+      const k = keyFor(cpfCnpj, cro);
+      const payload = { dentista: state.dentista, precos: state.precos, selecionados: state.selecionados, updatedAt: new Date().toISOString() };
+      try {
+        const data = await putFirebase(k, payload);
+        alert('Enviado ao Firebase!\nChave: ' + k);
+      } catch(err){
+        alert('Erro ao salvar: ' + err.message + '\n\nVerifique as regras do Realtime Database.');
+      }
+    });
+
+    $('#btnLoadFirebase').addEventListener('click', async ()=>{
+      const cpfCnpj = prompt('Digite o CPF/CNPJ para buscar:');
+      const cro = prompt('Digite o CRO correspondente:');
+      if(!cpfCnpj || !cro) return;
+      const k = keyFor(cpfCnpj, cro);
+      try {
+        const data = await getFirebase(k);
+        if(!data){ alert('Não encontrado.'); return; }
+        state.dentista = data.dentista || state.dentista;
+        state.precos = data.precos || state.precos;
+        state.selecionados = data.selecionados || state.selecionados;
+        applyToForm(); renderAccordion(); renderPreview(); autosave();
+        alert('Dados carregados desta chave: ' + k);
+      } catch(err){
+        alert('Erro ao carregar: ' + err.message);
+      }
+    });
+
+    /*** INIT ***/
+    renderAccordion();
+    renderPreview();
+    loadLocal();
+    checkOnline(); setInterval(checkOnline, 8000);
+  </script>
+</body>
+</html>
